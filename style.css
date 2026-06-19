@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Thanh header màu xanh dương nhạt */
+.top-bar {
+    width: 100%;
+    background-color: #00a2e8; 
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #007bb5;
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px; /* 1. Đã tăng độ rộng từ 1000px lên 1200px để có nhiều không gian hơn */
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Khung xám nhạt ở giữa */
+.search-box {
+    background-color: #f2f2f2;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 4px;
+}
+
+.title-line1 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.title-line2 {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.input-area label {
+    font-size: 16px;
+    color: #333;
+}
+
+.input-area input {
+    padding: 5px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    width: 250px;
+    height: 30px;
+}
+
+.search-box button {
+    margin-left: 110px; 
+    padding: 5px 15px;
+    font-size: 13px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.search-box button:hover {
+    background-color: #e6e6e6;
+}
+
+/* Khu vực kết quả mới (bảng lưới) */
+.result-area-new {
+    margin-top: 30px;
+    width: 100%;
+    overflow-x: auto; 
+}
+
+.hidden {
+    display: none;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ccc; 
+}
+
+.result-table th, .result-table td {
+    border: 1px solid #ccc; 
+    padding: 10px 15px;
+    text-align: left;
+    white-space: nowrap; /* 2. Lệnh này ép tất cả các chữ phải nằm trên 1 dòng, không được rớt xuống */
+}
+
+.result-table th {
+    background-color: #f8f9fa; 
+    font-weight: normal; 
+    text-transform: capitalize; 
+}
+
+/* Viết hoa toàn bộ cho Họ và Tên giống ảnh */
+#resHoTen {
+    text-transform: uppercase;
+}
+
+/* 3. Đã gỡ bỏ giới hạn chia % độ rộng của các cột để bảng tự động kéo dài vừa khít với chữ bên trong */
+
+/* Footer hiển thị thời gian */
+footer {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+    padding: 20px;
+    font-size: 12px;
+    color: #333;
+}

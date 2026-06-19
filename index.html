@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh - Hệ thống tra cứu điểm thi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'"> 
+    </header>
+
+    <main>
+        <div class="search-box">
+            <p class="title-line1">Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh công bố kết quả:</p>
+            <p class="title-line2">Kết quả kỳ thi tốt nghiệp THPT năm học 2025-2026</p>
+            
+            <div class="input-area">
+                <label for="sbdInput"><strong>Số báo danh</strong></label>
+                <input type="text" id="sbdInput">
+            </div>
+            
+            <button onclick="traCuu()">Xem điểm</button>
+        </div>
+
+        <div id="resultAreaNew" class="result-area-new hidden">
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th class="col-ho-ten">Họ và Tên</th>
+                        <th class="col-ngay-sinh">Ngày sinh</th>
+                        <th class="col-ket-qua">Kết quả</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="resHoTen"></td>
+                        <td id="resNgaySinh"></td>
+                        <td id="resKetQua"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p id="errorMsg" style="color: red; text-align: center; margin-top: 20px;"></p>
+    </main>
+
+    <footer id="footerText">
+        </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
