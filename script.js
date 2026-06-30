@@ -11,7 +11,7 @@ const dataHocSinh = {
     },
     "79039921": {
         hoTen: "PHẠM TIẾN DŨNG",
-        Scores: { Toán: 8.0 , "Ngữ Văn": 7.75, "Tin Học": 8.25, "Tiếng Anh": 7.25 }
+        Scores: { Toán: 8.0 , "Ngữ Văn": 7.75, "Tin Học": 8.25, "Tiếng Anh": 7.0 }
     }
 };
 
