@@ -1,74 +1,82 @@
-// Dữ liệu học sinh mô phỏng cho 30 học sinh
-// Dưới đây là 3 ví dụ, bạn hãy tự sao chép và bổ sung cho đủ 30 nhé.
+// Dữ liệu học sinh mẫu
 const dataHocSinh = {
     "79039920": {
         hoTen: "PHẠM TIẾN DŨNG",
-        ngaySinh: "02/01/2007",
-        Scores: {
-            Toán: 8.50,
-            "Ngữ văn": 7.75,
-            "Tin học": 8.25, // Thay cho Vật lí
-            "Tiếng Anh": 7.5
-        },
-        ChuongTrinh: "(Chương trình 2018)"
+        Scores: { Toán: 8.50, "Ngữ Văn": 7.50, "Tin Học": 8.25, "Tiếng Anh": 7.25 }
+    },
+    // Thí sinh thi môn khác để demo tính năng tự động nhảy màu và môn học
+    "79039820": {
+        hoTen: "Võ Thị Huyền Trang",
+        Scores: { Toán: 5.75, "Ngữ Văn": 6.75, "Lịch Sử": 8.25, "Địa Lí": 7.50 }
     },
     "79039921": {
         hoTen: "PHẠM TIẾN DŨNG",
-        ngaySinh: "02/01/2007",
-        Scores: {
-            Toán: 8.25,
-            "Ngữ văn": 7.75,
-            "Tin học": 8.0, // Thay cho Vật lí
-            "Tiếng Anh": 7.0
-        },
-        ChuongTrinh: "(Chương trình 2018)"
-    },
-    "250003": {
-        hoTen: "TRẦN VĂN C",
-        ngaySinh: "20/11/2007",
-        Scores: {
-            Toán: 6.00,
-            "Ngữ văn": 6.50,
-            "Tin học": 8.25, // Thay cho Vật lí
-            "Tiếng Anh": 7.50
-        },
-        ChuongTrinh: "(Chương trình 2018)"
-    },
-    // ... hãy thêm 27 học sinh khác vào đây theo đúng định dạng này
+        Scores: { Toán: 8.0 , "Ngữ Văn": 7.75, "Tin Học": 8.25, "Tiếng Anh": 7.25 }
+    }
 };
 
-// Cập nhật đồng hồ giống format trong ảnh (giữ nguyên)
-function updateClock() {
-    const now = new Date();
+let currentCaptcha = "";
+
+// Hàm tạo CAPTCHA lượn sóng
+function generateCaptcha() {
+    const canvas = document.getElementById('captchaCanvas');
+    const ctx = canvas.getContext('2d');
     
-    const month = now.getMonth() + 1;
-    const day = now.getDate();
-    const year = now.getFullYear();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    let hours = now.getHours();
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
+    ctx.fillStyle = '#f3f4f6';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12;
+    // Vẽ chấm bi nhiễu
+    for(let i=0; i<80; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, Math.random()*2.5, 0, 2*Math.PI);
+        ctx.fillStyle = ['#ffadad', '#a0c4ff', '#fdffb6', '#caffbf', '#bdb2ff'][Math.floor(Math.random()*5)];
+        ctx.fill();
+    }
+
+    // Vẽ đường lượn sóng
+    for(let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, Math.random() * canvas.height);
+        ctx.bezierCurveTo(canvas.width/3, Math.random()*canvas.height, (canvas.width/3)*2, Math.random()*canvas.height, canvas.width, Math.random()*canvas.height);
+        ctx.strokeStyle = `rgba(${Math.random()*200}, ${Math.random()*200}, ${Math.random()*200}, 0.6)`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+    }
+
+    const chars = "3456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    let captcha = "";
+    const colors = ['#dc2626', '#16a34a', '#2563eb', '#ca8a04', '#475569', '#9333ea'];
     
-    const timeString = `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm} - Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh - 181`;
-    
-    document.getElementById("footerText").innerText = timeString;
+    for(let i = 0; i < 6; i++) { 
+        const char = chars.charAt(Math.floor(Math.random() * chars.length));
+        captcha += char;
+        ctx.font = 'bold 32px "Comic Sans MS", cursive, sans-serif';
+        ctx.fillStyle = colors[i % colors.length];
+        
+        const x = 30 + (i * 35);
+        const y = 45 + Math.random() * 12 - 6; 
+        
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.random() * 0.5 - 0.25);
+        ctx.fillText(char, 0, 0);
+        ctx.restore();
+    }
+    currentCaptcha = captcha;
 }
 
-// Chạy đồng hồ
-updateClock();
-setInterval(updateClock, 1000);
+window.onload = function() {
+    generateCaptcha();
+};
 
-// Chức năng tra cứu
 function traCuu() {
     const sbd = document.getElementById("sbdInput").value.trim();
-    const resultArea = document.getElementById("resultAreaNew");
+    const inputCaptcha = document.getElementById("captchaInput").value.trim();
+    const resultArea = document.getElementById("resultArea");
     const errorMsg = document.getElementById("errorMsg");
 
-    // Xóa lỗi cũ và ẩn bảng kết quả
     errorMsg.innerText = "";
     resultArea.classList.add("hidden");
     
@@ -77,33 +85,54 @@ function traCuu() {
         return;
     }
 
+    if (inputCaptcha.toLowerCase() !== currentCaptcha.toLowerCase()) {
+        errorMsg.innerText = "Mã xác nhận không đúng. Vui lòng thử lại!";
+        generateCaptcha(); 
+        document.getElementById("captchaInput").value = "";
+        return;
+    }
+
     const hocSinh = dataHocSinh[sbd];
 
     if (hocSinh) {
-        // Điền dữ liệu Họ tên và Ngày sinh vào bảng
+        // Điền thông tin cá nhân
+        document.getElementById("resSBD").innerText = sbd;
         document.getElementById("resHoTen").innerText = hocSinh.hoTen;
-        document.getElementById("resNgaySinh").innerText = hocSinh.ngaySinh;
 
-        // Tạo chuỗi điểm môn học giống ảnh, thay thế Vật lí bằng Tin học
-        // Điểm được định dạng với 2 chữ số thập phân (toFixed(2))
-        let scoreString = "";
-        for (const [subject, score] of Object.entries(hocSinh.Scores)) {
-            scoreString += `${subject}: ${score.toFixed(2)} `;
-        }
-        scoreString += hocSinh.ChuongTrinh;
-
-        // Điền chuỗi điểm vào bảng
-        document.getElementById("resKetQua").innerText = scoreString;
+        // Tự động tạo các ô điểm dựa trên môn thi của học sinh
+        const scoreGrid = document.getElementById("scoreGrid");
+        scoreGrid.innerHTML = ""; // Xóa kết quả cũ
         
-        // Hiện bảng kết quả
+        const colorClasses = ['box-blue', 'box-green', 'box-purple', 'box-yellow'];
+        let colorIndex = 0;
+
+        // Đọc từng môn trong dữ liệu và tạo box tương ứng
+        for (const [subject, score] of Object.entries(hocSinh.Scores)) {
+            const colorClass = colorClasses[colorIndex % colorClasses.length]; 
+            
+            const boxHTML = `
+                <div class="score-box ${colorClass}">
+                    <span class="subject-name">${subject}</span>
+                    <span class="subject-score">${score.toFixed(2)}</span>
+                </div>
+            `;
+            scoreGrid.innerHTML += boxHTML; 
+            colorIndex++;
+        }
+
         resultArea.classList.remove("hidden");
     } else {
         errorMsg.innerText = "Không tìm thấy kết quả. Vui lòng kiểm tra lại Số báo danh.";
     }
 }
 
-// Bắt sự kiện nhấn Enter trên ô nhập liệu
 document.getElementById("sbdInput").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("captchaInput").focus();
+    }
+});
+document.getElementById("captchaInput").addEventListener("keypress", function(event) {
     if (event.key === "Enter") {
         event.preventDefault();
         traCuu();
